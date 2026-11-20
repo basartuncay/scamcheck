@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { analyze, RULES, SOURCES, THRESHOLDS } from '../engine.js';
 import { SAMPLES } from './samples.mjs';
+import { T } from '../i18n.js';
 
 const root = new URL('../', import.meta.url);
 const read = (f) => readFileSync(new URL(f, root), 'utf8');
@@ -13,12 +14,20 @@ for (const r of RULES) {
   assert.ok(!ids.has(r.id), `duplicate rule ${r.id}`); ids.add(r.id);
   assert.ok(r.sources.length > 0, `${r.id} has no source`);
   for (const s of r.sources) assert.ok(SOURCES[s], `${r.id} cites unknown source ${s}`);
-  for (const l of ['de', 'en']) assert.ok(r[l]?.label && r[l]?.why, `${r.id} missing ${l} text`);
+  for (const l of ['de', 'en', 'tr']) assert.ok(r[l]?.label && r[l]?.why, `${r.id} missing ${l} text`);
   assert.ok(r.patterns || r.find, `${r.id} has no matcher`);
 }
 
+// 1b. UI strings: same keys in every language, none empty, every data-i18n key in index.html exists, lang links present
+const keys = Object.keys(T.de).sort();
+for (const l of ['en', 'tr']) assert.deepEqual(Object.keys(T[l]).sort(), keys, `${l} UI keys differ from de`);
+for (const l of Object.keys(T)) for (const k of keys) assert.ok(T[l][k].trim(), `${l}.${k} empty`);
+const page = read('index.html');
+for (const m of page.matchAll(/data-i18n(?:-ph)?="(\w+)"/g)) assert.ok(keys.includes(m[1]), `index.html uses unknown key ${m[1]}`);
+for (const l of ['de', 'en', 'tr']) assert.match(page, new RegExp(`<a href="\\?lang=${l}"[^>]*lang="${l}"`), `missing ${l} language link`);
+
 // 2. no network code in shipped files, CSP blocks connections
-for (const f of ['engine.js', 'app.js', 'index.html']) {
+for (const f of ['engine.js', 'app.js', 'i18n.js', 'index.html']) {
   const src = read(f);
   assert.ok(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b/.test(src), `${f} contains network API`);
 }

@@ -37,7 +37,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; 
 
 .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
 .brand { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
-.lang { font: inherit; font-weight: 600; background: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: .35rem .7rem; min-height: 44px; min-width: 44px; cursor: pointer; }
+.langs { display: flex; gap: .4rem; }
+.note { color: var(--muted); font-size: .9rem; max-width: 36rem; margin: -1rem 0 1.5rem; }
+.lang { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font: inherit; font-weight: 600; background: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: .35rem .7rem; min-height: 44px; min-width: 44px; cursor: pointer; }
 
 h1 { font-size: clamp(1.85rem, 6vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; margin: 0 0 .75rem; text-wrap: balance; }
 .lede { color: var(--muted); max-width: 36rem; margin: 0 0 2rem; }
@@ -56,6 +58,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .primary:hover { background: var(--focus); }
 .link:hover, a:hover { text-decoration-thickness: 2px; }
 .lang:hover { border-color: var(--ink); }
+.lang[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: .9rem; }
 .primary { font: inherit; font-weight: 700; color: var(--sheet); background: var(--ink); border: 0; border-radius: 8px; padding: .7rem 1.6rem; min-height: 44px; cursor: pointer; }
 .primary:active { transform: translateY(1px); }

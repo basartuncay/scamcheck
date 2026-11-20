@@ -1,6 +1,6 @@
 # ScamCheck
 
-Paste a flat ad or a message from WG-Gesucht, Kleinanzeigen or ImmoScout and see which known scam patterns it contains: money before the viewing, landlord “abroad”, keys by DHL, PayPal “Friends & Family”, fake “Sicher bezahlen” links, and more. German first, English second. Built for students and people new to Germany.
+Paste a flat ad or a message from WG-Gesucht, Kleinanzeigen or ImmoScout and see which known scam patterns it contains: money before the viewing, landlord “abroad”, keys by DHL, PayPal “Friends & Family”, fake “Sicher bezahlen” links, and more. German first, then English and Turkish (the UI is translated; detection works on German and English texts). Built for students and people new to Germany.
 
 - **Nothing leaves your browser.** No backend, no tracking, no cookies. The Content-Security-Policy sets `connect-src 'none'`, so the page cannot send anything even if a bug tried to.
 - **Every hint has a source.** Each rule cites official guidance (Verbraucherzentrale, polizei-beratung.de, BSI, LKA Baden-Württemberg, WG-Gesucht, Kleinanzeigen). See [docs/sources.md](docs/sources.md).
@@ -21,7 +21,8 @@ npm test                                       # or: node tests/run.mjs
 
 | File | What it is |
 |---|---|
-| `engine.js` | Pure rule engine: `analyze(text)` returns score, level, hits and flagged sentences. 17 rules, each with weight, DE/EN text and source ids. |
+| `engine.js` | Pure rule engine: `analyze(text)` returns score, level, hits and flagged sentences. 17 rules, each with weight, DE/EN/TR text and source ids. |
+| `i18n.js` | UI strings in de/en/tr (tests check the keys match). Language switch is plain `?lang=de|en|tr` links. |
 | `app.js` | UI: language switch, highlighting the pasted text, findings list. Builds DOM with `textContent` only. |
 | `index.html`, `style.css` | Page, “what to do” section, checklist before paying, disclaimer. Light and dark mode. |
 | `tests/run.mjs` | Checks every rule has a valid source, no network APIs in shipped code, CSP present, and precision/recall on labelled samples. |

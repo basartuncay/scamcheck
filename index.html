@@ -16,11 +16,17 @@
 <main>
   <header class="top">
     <p class="brand" translate="no">ScamCheck</p>
-    <button type="button" id="lang" class="lang" aria-label="Switch to English">EN</button>
+    <nav class="langs" aria-label="Sprache / Language / Dil">
+      <a href="?lang=de" class="lang" lang="de" hreflang="de" data-lang="de" aria-label="Deutsch">DE</a>
+      <a href="?lang=en" class="lang" lang="en" hreflang="en" data-lang="en" aria-label="English">EN</a>
+      <a href="?lang=tr" class="lang" lang="tr" hreflang="tr" data-lang="tr" aria-label="Türkçe">TR</a>
+    </nav>
   </header>
 
   <h1 data-i18n="title">Bevor du Geld schickst: Nachricht prüfen</h1>
   <p class="lede" data-i18n="lede">Füge eine Wohnungsanzeige oder eine Nachricht von WG-Gesucht, Kleinanzeigen oder ImmoScout ein. Die Prüfung läuft nur auf deinem Gerät, der Text wird nirgendwohin gesendet.</p>
+
+  <p class="note" data-i18n="detectNote">Die Prüfung erkennt deutsche und englische Texte.</p>
 
   <form id="form" class="check" novalidate>
     <label for="input" class="label" data-i18n="inputLabel">Anzeige oder Nachricht</label>

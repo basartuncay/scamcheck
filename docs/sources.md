@@ -1,21 +1,21 @@
 # Quellen / Sources
 
 Alle Regeln in `engine.js` verweisen auf eine dieser IDs. Gelesen am **2026-11-20**.
-Zitate unter 15 Wörtern. Die Zitate S1–S6, S8–S9 wurden über ein Abruf-Werkzeug aus der Seite extrahiert;
-**vor einer Veröffentlichung einmal gegen das Original prüfen.** S7 wurde direkt aus dem PDF-Text gelesen.
+Zitate unter 15 Wörtern. **Pass 1** (2026-11-20): Zitate über ein Abruf-Werkzeug extrahiert, S7 aus dem PDF-Text.
+**Pass 2 (raw text, 2026-11-20):** jede Seite roh per `curl` geladen (HTML-Tags entfernt, `html.unescape`, Leerraum normalisiert; S7 PDF per macOS PDFKit-Textextraktion) und jedes Zitat wörtlich gesucht. Ergebnis: S1–S8 wörtlich gefunden; das S9-Zitat stammte aus einem Suchauszug und wurde durch die wörtliche Seitenfassung ersetzt (Seitentext beginnt dort mit dem Tippfehler „ie Betrüger“, daher ohne „Die“ zitiert). Keine Regel hat ihre einzige Quelle verloren. Typografische Anführungszeichen wurden beim Abgleich vereinheitlicht.
 
-| ID | Herausgeber / Seite | URL | Stand (laut Seite) | Zitat (< 15 Wörter) |
-|---|---|---|---|---|
-| S1 | WG-Gesucht: Tipps für eine sichere Zimmersuche | https://www.wg-gesucht.de/artikel/tipps-fuer-eine-sichere-zimmersuche-so-haben-unserioese-anbieterinnen-keine-chance | kein Datum | „Wenn du die Kaution vorab überweist, will er die Wohnung für dich reservieren“ |
-| S2 | Verbraucherzentrale NRW: Fake-Wohnungen im Internet | https://www.verbraucherzentrale.nrw/wissen/vertraege-reklamation/abzocke/fakewohnungen-im-internet-so-erkennen-sie-falsche-immobilienanzeigen-27576 | 07.08.2026 | „Gehen Sie bei der Wohnungssuche unter keinen Umständen in Vorkasse“ |
-| S3 | Verbraucherzentrale: Betrug mit Kleinanzeigen – diese Maschen sollten Sie kennen | https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/betrug-mit-kleinanzeigen-diese-maschen-sollten-sie-kennen-110389 | 23.09.2025 | „Diese Option bietet keinen Käuferschutz.“ (PayPal Freunde & Familie) |
-| S4 | Kleinanzeigen: Sicherheitshinweise | https://themen.kleinanzeigen.de/sicherheitshinweise/ | kein Datum (© 2005–2026) | „Zahle niemals per Western Union, PaySafe, MoneyGram oder Bargeld im Briefumschlag.“ |
-| S5 | Polizeiliche Kriminalprävention (polizei-beratung.de): Vorkassebetrug | https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/vorkassebetrug/ | kein Datum | „Seriöse Makler oder Vermieter tun dies niemals.“ (Besichtigungsgebühren) |
-| S6 | polizei-beratung.de: Scamming | https://www.polizei-beratung.de/themen-und-tipps/betrug/scamming/ | kein Datum | „die Schlüssel über den Paketdienst DHL oder eine Agentur geschickt werden“ |
-| S7 | LKA Baden-Württemberg, Infoblatt „Betrug bei der Wohnungssuche“ (verteilt vom KIT International Students Office) | https://www.intl.kit.edu/download/INFOBLATT_Betrug%20bei%20der%20Wohnungssuche.pdf | Juli 2024 | „Leisten Sie niemals Vorauszahlungen!“ |
-| S8 | BSI für Bürger: Onlinebetrug erkennen | https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Wie-geht-Internet/Onlinebetrug-erkennen/online-betrug-erkennen_node.html | kein Datum | „Ungewöhnliche Zahlungsmethoden, wie bspw. Guthabenkauf, sollten Sie nie wählen.“ |
-| S9 | polizei-beratung.de: Gewinnspiel- und Lotterie-Betrug (Gutscheinkarten / Krypto als Zahlungsweg) | https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/gewinnspiel-lotterie-betrug/ | kein Datum | „Die Betrüger verlangen die Zahlung oft per Gutscheinkarten oder in Kryptowährungen.“ (aus Suchauszug, nicht Seitenabruf) |
-| S10 | Onlinewachen der Länderpolizeien (Portal, Hrsg. Innenministerium Saarland) | https://www.onlinewache.polizei.de/ | — | Portal leitet zur Onlinewache des eigenen Bundeslands |
+| ID | Herausgeber / Seite | URL | Stand (laut Seite) | Zitat (< 15 Wörter) | Pass 2 (raw text) |
+|---|---|---|---|---|---|
+| S1 | WG-Gesucht: Tipps für eine sichere Zimmersuche | https://www.wg-gesucht.de/artikel/tipps-fuer-eine-sichere-zimmersuche-so-haben-unserioese-anbieterinnen-keine-chance | kein Datum | „Wenn du die Kaution vorab überweist, will er die Wohnung für dich reservieren“ | wörtlich gefunden (HTML) |
+| S2 | Verbraucherzentrale NRW: Fake-Wohnungen im Internet | https://www.verbraucherzentrale.nrw/wissen/vertraege-reklamation/abzocke/fakewohnungen-im-internet-so-erkennen-sie-falsche-immobilienanzeigen-27576 | 07.08.2026 | „Gehen Sie bei der Wohnungssuche unter keinen Umständen in Vorkasse“ | wörtlich gefunden (HTML) |
+| S3 | Verbraucherzentrale: Betrug mit Kleinanzeigen – diese Maschen sollten Sie kennen | https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/betrug-mit-kleinanzeigen-diese-maschen-sollten-sie-kennen-110389 | 23.09.2025 | „Diese Option bietet keinen Käuferschutz.“ (PayPal Freunde & Familie) | wörtlich gefunden (HTML) |
+| S4 | Kleinanzeigen: Sicherheitshinweise | https://themen.kleinanzeigen.de/sicherheitshinweise/ | kein Datum (© 2005–2026) | „Zahle niemals per Western Union, PaySafe, MoneyGram oder Bargeld im Briefumschlag.“ | wörtlich gefunden (HTML) |
+| S5 | Polizeiliche Kriminalprävention (polizei-beratung.de): Vorkassebetrug | https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/vorkassebetrug/ | kein Datum | „Seriöse Makler oder Vermieter tun dies niemals.“ (Besichtigungsgebühren) | wörtlich gefunden (HTML) |
+| S6 | polizei-beratung.de: Scamming | https://www.polizei-beratung.de/themen-und-tipps/betrug/scamming/ | kein Datum | „die Schlüssel über den Paketdienst DHL oder eine Agentur geschickt werden“ | wörtlich gefunden (HTML) |
+| S7 | LKA Baden-Württemberg, Infoblatt „Betrug bei der Wohnungssuche“ (verteilt vom KIT International Students Office) | https://www.intl.kit.edu/download/INFOBLATT_Betrug%20bei%20der%20Wohnungssuche.pdf | Juli 2024 | „Leisten Sie niemals Vorauszahlungen!“ | wörtlich gefunden (PDF-Text) |
+| S8 | BSI für Bürger: Onlinebetrug erkennen | https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Wie-geht-Internet/Onlinebetrug-erkennen/online-betrug-erkennen_node.html | kein Datum | „Ungewöhnliche Zahlungsmethoden, wie bspw. Guthabenkauf, sollten Sie nie wählen.“ | wörtlich gefunden (HTML) |
+| S9 | polizei-beratung.de: Gewinnspiel- und Lotterie-Betrug (Gutscheinkarten / Krypto als Zahlungsweg) | https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/gewinnspiel-lotterie-betrug/ | kein Datum | „Betrüger verlangen die Zahlung oft per Gutscheinkarten oder in Kryptowährungen.“ | wörtlich gefunden (HTML; Quelle ersetzt: vorher Suchauszug) |
+| S10 | Onlinewachen der Länderpolizeien (Portal, Hrsg. Innenministerium Saarland) | https://www.onlinewache.polizei.de/ | — | Portal leitet zur Onlinewache des eigenen Bundeslands | kein Zitat, nur Link (nicht geprüft) |
 
 ## Muster → Quellen
 

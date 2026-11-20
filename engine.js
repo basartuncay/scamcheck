@@ -34,12 +34,13 @@ function regexHits(rule, text) {
   return out;
 }
 
-// Each rule: id, weight (1 = weak hint, 3 = strong scam marker), sources, de/en text, and patterns or a find(text) function.
+// Each rule: id, weight (1 = weak hint, 3 = strong scam marker), sources, de/en/tr text, and patterns or a find(text) function.
 export const RULES = [
   {
     id: 'pay_before_viewing', weight: 3, sources: ['S1', 'S2', 'S5', 'S7'],
     de: { label: 'Geld vor der Besichtigung', why: 'Kaution, Miete oder „Reservierung“ sollen bezahlt werden, bevor du die Wohnung gesehen und einen Vertrag unterschrieben hast. Das ist das häufigste Muster bei Mietbetrug.' },
     en: { label: 'Money before the viewing', why: 'You are asked to pay a deposit, rent or “reservation” before you have seen the flat and signed a contract. This is the most common rental-scam pattern.' },
+    tr: { label: 'Görmeden önce para', why: 'Daireyi görmeden ve sözleşme imzalamadan Kaution (depozito), kira ya da „rezervasyon“ ücreti ödemen isteniyor. Kira dolandırıcılığında en sık görülen kalıp budur.' },
     patterns: [
       re(`${MONEY}[^.!?\\n]{0,60}(vorab|im voraus|vor der besichtigung|in advance|upfront|before (the |a |any )?viewing|beforehand)`),
       re(`(vorab|im voraus|vor der besichtigung|in advance|upfront|before (the |a |any )?viewing)[^.!?\\n]{0,60}(${MONEY}|${PAY})`),
@@ -51,6 +52,7 @@ export const RULES = [
     id: 'landlord_abroad', weight: 3, sources: ['S1', 'S5', 'S6', 'S7'],
     de: { label: 'Vermieter „im Ausland“, keine Besichtigung', why: 'Der Anbieter sagt, er sei im Ausland und könne die Wohnung nicht zeigen. Polizei und LKA nennen genau diese Geschichte als typische Masche.' },
     en: { label: 'Landlord “abroad”, no viewing', why: 'The person says they are abroad and cannot show the flat. Police and the state crime office describe exactly this story as a typical scam.' },
+    tr: { label: 'Ev sahibi „yurt dışında“, ev gösterilmiyor', why: 'Kişi yurt dışında olduğunu ve daireyi gösteremeyeceğini söylüyor. Polis ve eyalet kriminal dairesi (LKA) tam olarak bu hikâyeyi tipik bir yöntem olarak anlatıyor.' },
     patterns: [
       re('(im ausland|ins ausland|beruflich (in|nach) \\w+|derzeit in (london|spanien|frankreich|england|schottland|irland|den usa|amerika|dubai))'),
       re('(abroad|out of the country|outside (of )?germany|currently (in|living in|working in) (london|spain|france|england|scotland|ireland|the us|usa|dubai|italy|nigeria))'),
@@ -64,6 +66,7 @@ export const RULES = [
     id: 'key_by_post', weight: 3, sources: ['S5', 'S6', 'S7'],
     de: { label: 'Schlüssel per Post, DHL oder Agentur', why: 'Den Schlüssel per Paket gegen vorherige Zahlung zu schicken ist ein bekanntes Betrugsmuster. Oft gibt es die Wohnung nicht oder der Schlüssel passt nicht.' },
     en: { label: 'Keys by post, DHL or an agency', why: 'Mailing the keys after you pay is a known scam pattern. Often the flat does not exist or the key does not fit.' },
+    tr: { label: 'Anahtar posta, DHL veya acenta ile', why: 'Ödemeden sonra anahtarı kargoyla göndermek bilinen bir dolandırıcılık kalıbıdır. Çoğu zaman ya böyle bir daire yoktur ya da anahtar uymaz.' },
     patterns: [
       re('(schlüssel)[^.!?\\n]{0,50}(per post|mit der post|dhl|ups|hermes|kurier|paket|zugeschickt|zusenden|schicken|agentur|versand)'),
       re('(dhl|kurier|paketdienst|post|agentur)[^.!?\\n]{0,40}(schlüssel)'),
@@ -75,6 +78,7 @@ export const RULES = [
     id: 'platform_escrow', weight: 3, sources: ['S2'],
     de: { label: 'Airbnb/Booking als „Treuhand“ für die Miete', why: 'Buchungsplattformen verwalten keine Langzeitmieten, Besichtigungen oder Schlüsselübergaben. Solche Links führen oft auf gefälschte Seiten.' },
     en: { label: 'Airbnb/Booking used as “escrow” for rent', why: 'Booking platforms do not handle long-term rentals, viewings or key handovers. Such links often lead to fake pages.' },
+    tr: { label: 'Kira için Airbnb/Booking „emanet“ gibi gösteriliyor', why: 'Rezervasyon platformları uzun dönem kiralama, ev gösterme ya da anahtar teslimi yapmaz. Bu tür bağlantılar çoğu zaman sahte sayfalara çıkar.' },
     patterns: [
       re('(über|via|through|by|with|per)\\s+(airbnb|booking(\\.com)?)'),
       re('(airbnb|booking(\\.com)?)[^.!?\\n]{0,50}(zahlung|bezahl|kaution|schlüssel|treuhand|payment|deposit|keys?|escrow|protect|sicher)'),
@@ -85,6 +89,7 @@ export const RULES = [
     id: 'viewing_fee', weight: 3, sources: ['S2', 'S5', 'S7'],
     de: { label: 'Gebühr für Besichtigung oder Liste', why: 'Seriöse Vermieter und Makler verlangen kein Geld für einen Besichtigungstermin oder einen Platz auf einer Liste.' },
     en: { label: 'Fee for a viewing or a waiting list', why: 'Legitimate landlords and agents do not charge for a viewing slot or a place on a list.' },
+    tr: { label: 'Ev gösterme veya liste için ücret', why: 'Güvenilir ev sahipleri ve emlakçılar (Makler) ev gösterme randevusu ya da listede yer için para istemez.' },
     patterns: [
       re('(besichtigungs(gebühr|termin|liste)[^.!?\\n]{0,40}(gebühr|euro|€|kosten|zahlen|bezahlen|überweis))|(gebühr[^.!?\\n]{0,40}besichtigung)'),
       re('(viewing|reservation|booking|application|registration) (fee|charge)'),
@@ -97,6 +102,7 @@ export const RULES = [
     unless: /(mitbring|mitzubringen|bring (it |them |along )?(to|with)|zur besichtigung|to the viewing)/iu,
     de: { label: 'Ausweiskopie oder SCHUFA vorab', why: 'Eine Ausweiskopie oder SCHUFA-Auskunft per E-Mail vor dem ersten Treffen kann für Identitätsdiebstahl genutzt werden. Dokumente zur Besichtigung mitbringen, nicht vorab senden.' },
     en: { label: 'ID copy or credit report up front', why: 'A copy of your ID or SCHUFA report by email before you have met can be used for identity theft. Bring documents to the viewing instead.' },
+    tr: { label: 'Önceden kimlik fotokopisi veya SCHUFA', why: 'Henüz tanışmadan e-postayla kimlik fotokopisi ya da SCHUFA (kredi sicili) belgesi göndermek kimlik hırsızlığında kullanılabilir. Belgeleri önceden göndermek yerine ev gösterimine götür.' },
     patterns: [
       re('(kopie|scan|foto|bild)[^.!?\\n]{0,30}(personalausweis|ausweis\\w*|reisepass|pass\\b)'),
       re('(personalausweis\\w*|ausweiskopie|reisepasskopie|schufa\\w*)'),
@@ -109,12 +115,14 @@ export const RULES = [
     id: 'money_transfer', weight: 3, sources: ['S1', 'S3', 'S4'],
     de: { label: 'Western Union, MoneyGram, Paysafe, Bargeld per Post', why: 'Bargeldtransfer-Dienste und Bargeld im Umschlag sind nicht zurückholbar. Kleinanzeigen und WG-Gesucht raten ausdrücklich davon ab.' },
     en: { label: 'Western Union, MoneyGram, Paysafe, cash by post', why: 'Cash transfer services and cash in an envelope cannot be recovered. Kleinanzeigen and WG-Gesucht explicitly warn against them.' },
+    tr: { label: 'Western Union, MoneyGram, Paysafe, postayla nakit', why: 'Nakit transfer servisleri ve zarf içinde nakit geri alınamaz. Kleinanzeigen ve WG-Gesucht bunlara karşı açıkça uyarıyor.' },
     patterns: [re('(western\\s?union|money\\s?gram|ria money|paysafe\\w*|bargeld (im|in einem) (brief)?umschlag|cash (in an|by) (envelope|post|mail))')],
   },
   {
     id: 'giftcard_crypto', weight: 3, sources: ['S3', 'S8', 'S9'],
     de: { label: 'Gutscheinkarten oder Krypto als Zahlung', why: 'Zahlung per Gutscheinkarte (Amazon, Apple, Google Play, Steam) oder Kryptowährung ist ein starkes Betrugszeichen: Das Geld ist sofort weg.' },
     en: { label: 'Gift cards or crypto as payment', why: 'Paying with gift cards (Amazon, Apple, Google Play, Steam) or cryptocurrency is a strong scam sign: the money is gone instantly.' },
+    tr: { label: 'Ödeme olarak hediye kartı veya kripto', why: 'Hediye kartıyla (Amazon, Apple, Google Play, Steam) ya da kripto parayla ödeme güçlü bir dolandırıcılık işaretidir: Para anında gider.' },
     patterns: [
       re('(gutschein\\w*|guthaben(karte|kauf|code)\\w*|geschenkkarte\\w*|gift ?cards?|voucher)'),
       re('((amazon|apple|itunes|google play|steam)[- ]?(karte|card|code|guthaben))'),
@@ -125,12 +133,14 @@ export const RULES = [
     id: 'paypal_friends', weight: 3, sources: ['S3', 'S4'],
     de: { label: 'PayPal „Freunde & Familie“', why: 'Bei „Freunde & Familie“ gibt es keinen Käuferschutz. Kleinanzeigen rät: bei PayPal immer „Waren und Dienstleistungen“.' },
     en: { label: 'PayPal “Friends & Family”', why: '“Friends & Family” has no buyer protection. Kleinanzeigen advises always using “Goods and Services”.' },
+    tr: { label: 'PayPal „Freunde & Familie“ (arkadaş ve aile)', why: '„Freunde & Familie“ seçeneğinde alıcı koruması yoktur. Kleinanzeigen, PayPal’da her zaman „Waren und Dienstleistungen“ (mal ve hizmet) seçeneğini kullanmanı öneriyor.' },
     patterns: [re('(freunde?\\s*(und|&|\\+)\\s*familie|friends?\\s*(and|&|\\+|n)\\s*family|\\bf\\s?&\\s?f\\b|paypal privat|privat(e)? (paypal|zahlung))')],
   },
   {
     id: 'fake_payment_link', weight: 3, sources: ['S3', 'S4', 'S8'],
     de: { label: 'Zahlungs-Link, QR-Code oder Kartendaten', why: 'Gefälschte „Sicher bezahlen“-Seiten, QR-Codes oder Bitten um Kartendaten/TAN, um angeblich Geld zu „empfangen“. Zum Empfangen brauchst du nie Kartendaten. Bezahlvorgänge nur in der App/auf der Website selbst.' },
     en: { label: 'Payment link, QR code or card details', why: 'Fake “Sicher bezahlen” pages, QR codes or requests for card details/TAN to “receive” money. You never need card details to receive money. Only pay inside the official app/site.' },
+    tr: { label: 'Ödeme bağlantısı, QR kodu veya kart bilgisi', why: 'Sahte „Sicher bezahlen“ sayfaları, QR kodları ya da parayı „almak“ için kart bilgisi/TAN isteyen mesajlar. Para almak için asla kart bilgisi gerekmez. Ödemeyi yalnızca uygulamanın ya da sitenin kendisinde yap.' },
     patterns: [
       re('(sicher bezahlen|sicher-bezahlen|safe pay\\w*|secure payment)[^\\n]{0,80}(https?://|www\\.|link|klick|click|bestätig|confirm)'),
       re('(link|klick\\w*|click)[^.!?\\n]{0,60}(zahlung|geld|betrag|payment|money)[^.!?\\n]{0,40}(erhalten|empfangen|bestätigen|freigeben|receive|confirm|release)'),
@@ -143,6 +153,7 @@ export const RULES = [
     id: 'lookalike_domain', weight: 3, sources: ['S2', 'S4'],
     de: { label: 'Link imitiert eine Plattform', why: 'Die Adresse enthält den Namen einer Plattform, gehört aber nicht zu ihr. Solche Seiten fragen Login- oder Bankdaten ab.' },
     en: { label: 'Link imitates a platform', why: 'The address contains a platform name but does not belong to it. Such pages phish for login or bank details.' },
+    tr: { label: 'Bağlantı bir platformu taklit ediyor', why: 'Adreste bir platformun adı geçiyor ama adres o platforma ait değil. Bu tür sayfalar giriş veya banka bilgilerini çalmaya çalışır.' },
     find(text) {
       const out = [];
       for (const m of text.matchAll(/\b(?:https?:\/\/)?(?:www\.)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/\S*)?/giu)) {
@@ -158,6 +169,7 @@ export const RULES = [
     id: 'off_platform', weight: 2, sources: ['S1', 'S8'],
     de: { label: 'Wechsel zu WhatsApp, Telegram oder E-Mail', why: 'Betrüger ziehen das Gespräch aus der Plattform heraus, wo Sicherheitsfilter und Meldefunktion nicht mehr greifen.' },
     en: { label: 'Moving to WhatsApp, Telegram or email', why: 'Scammers pull the chat off the platform, where its safety filters and report button no longer apply.' },
+    tr: { label: 'WhatsApp, Telegram veya e-postaya geçiş', why: 'Dolandırıcılar sohbeti platformdan çıkarır; orada güvenlik filtreleri ve bildirme düğmesi artık işe yaramaz.' },
     patterns: [
       re('(whats\\s?app|telegram|signal-?nummer|signal number|viber|wickr)'),
       re('(kontaktieren sie mich|schreib(en sie)? mir|melde dich|contact me|email me|write (to )?me|add me)[^.!?\\n]{0,40}(\\s(unter|per|an|auf|at|on|via)\\s|@)'),
@@ -168,6 +180,7 @@ export const RULES = [
     id: 'pressure', weight: 1, sources: ['S2', 'S4', 'S5', 'S8'],
     de: { label: 'Zeitdruck', why: 'Druck („heute noch“, „viele Interessenten“, „wer zuerst zahlt“) soll verhindern, dass du in Ruhe prüfst.' },
     en: { label: 'Time pressure', why: 'Pressure (“today only”, “many people interested”, “first to pay gets it”) is meant to stop you from checking calmly.' },
+    tr: { label: 'Zaman baskısı', why: '„Bugün ödeme yap“, „çok ilgilenen var“, „önce ödeyen alır“ gibi baskılar, sakin sakin kontrol etmeni engellemek içindir.' },
     patterns: [
       re('(heute noch|bis heute abend|innerhalb von (24|48) stunden|so schnell wie möglich|schnellstmöglich|sofort (überweisen|zahlen|bezahlen|reservieren)|umgehend|dringend|viele (andere )?interessenten|wer zuerst (zahlt|überweist))'),
       re('(as soon as possible|asap|urgent\\w*|immediately|within (24|48) hours|today only|first come|many (other )?(people|applicants|interested)|someone else will)'),
@@ -177,6 +190,7 @@ export const RULES = [
     id: 'foreign_iban', weight: 2, sources: ['S2', 'S7'],
     de: { label: 'Ausländisches Konto', why: 'Die IBAN beginnt nicht mit DE. Bei einer Wohnung in Deutschland ist ein Auslandskonto ein Warnzeichen (Ländercode prüfen).' },
     en: { label: 'Foreign bank account', why: 'The IBAN does not start with DE. For a flat in Germany, a foreign account is a warning sign (check the country code).' },
+    tr: { label: 'Yabancı banka hesabı', why: 'IBAN DE ile başlamıyor. Almanya’daki bir daire için yurt dışı hesap bir uyarı işaretidir (ülke kodunu kontrol et).' },
     find(text) {
       const out = [];
       for (const m of text.matchAll(/\b([A-Z]{2})\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,3})?\b/gu)) {
@@ -192,6 +206,7 @@ export const RULES = [
     id: 'too_cheap', weight: 1, sources: ['S2', 'S5', 'S7'],
     de: { label: 'Preis wirkt sehr niedrig', why: 'Unter ca. 8 €/m² warm ist in deutschen Uni-Städten selten. Mit dem örtlichen Mietspiegel und ähnlichen Inseraten vergleichen.' },
     en: { label: 'Price looks very low', why: 'Below about €8/m² including utilities is rare in German university cities. Compare with the local rent index (Mietspiegel) and similar ads.' },
+    tr: { label: 'Fiyat çok düşük görünüyor', why: 'Alman üniversite şehirlerinde sıcak (Nebenkosten dahil) metrekare başına yaklaşık 8 €’nun altı nadirdir. Yerel kira endeksiyle (Mietspiegel) ve benzer ilanlarla karşılaştır.' },
     find(text) {
       // shortcut: one flat threshold for all cities, upgrade to a per-city Mietspiegel table if users ask for it.
       const price = [...text.matchAll(/(\d{2,4})(?:[.,]\d{2})?\s?(?:€|eur\b|euro)/giu)].map((m) => ({ v: +m[1], m }));
@@ -207,6 +222,7 @@ export const RULES = [
     id: 'holiday_story', weight: 1, sources: ['S1', 'S6'],
     de: { label: 'Typische Geschichte oder Ferien-Ausstattung', why: 'Geerbte Wohnung, Umzug ins Ausland, oder Ausstattung wie Handtücher und Föhn (typisch für kopierte Ferienwohnungen) kommen in Betrugsinseraten oft vor.' },
     en: { label: 'Typical story or holiday-flat features', why: 'An inherited flat, a move abroad, or items like towels and a hairdryer (typical of copied holiday rentals) often appear in scam ads.' },
+    tr: { label: 'Tipik hikâye veya tatil evi donanımı', why: 'Miras kalan daire, yurt dışına taşınma ya da havlu, saç kurutma makinesi gibi eşyalar (kopyalanmış tatil evi ilanlarının işareti) dolandırıcı ilanlarda sık görülür.' },
     patterns: [
       re('(geerbt|inherited|meine (verstorbene|tochter|sohn)|my (late|daughter|son)|missionar|missionary|ölplattform|oil rig|engländer|amerikaner)'),
       re('(handtücher|bettwäsche inklusive|föhn|haartrockner|towels|hair ?dryer)'),
@@ -216,6 +232,7 @@ export const RULES = [
     id: 'shipping_trap', weight: 2, sources: ['S3'],
     de: { label: 'Transport- oder Speditionskosten vorstrecken', why: 'Als Verkäufer sollst du eine „Spedition“ oder einen Kurier vorab bezahlen, das Geld werde erstattet. Es wird nie erstattet.' },
     en: { label: 'Advance shipping or courier costs', why: 'As a seller you are asked to pay a “shipping company” or courier first and get reimbursed. You never are.' },
+    tr: { label: 'Nakliye veya kurye masrafını öne ödeme', why: 'Satıcı olarak bir „nakliye şirketine“ ya da kuryeye önce senin ödeme yapman ve paranın sonra iade edilmesi isteniyor. İade asla gelmez.' },
     patterns: [
       re('(spedition|transportkosten|versandkosten (vorstrecken|auslegen|übernehmen)|kurier (bezahlen|vorab))'),
       re('(shipping (company|agent|cost)|courier (fee|company)|pay (for )?the (shipping|courier))'),
