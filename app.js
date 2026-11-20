@@ -1,5 +1,5 @@
 import { analyze, SOURCES } from './engine.js';
-import { T } from './i18n.js';
+import { T, isLang } from './i18n.js';
 
 const EXAMPLES = {
   rent: 'Hallo, danke für Ihr Interesse. Die Wohnung (55 m², 380 € warm) habe ich geerbt, ich arbeite derzeit in London und kann sie Ihnen leider nicht zeigen. Wenn Sie die Kaution vorab überweisen, schicke ich Ihnen den Schlüssel per DHL. Bitte schicken Sie mir auch eine Kopie Ihres Personalausweises. Schreiben Sie mir am besten auf WhatsApp.',
@@ -8,8 +8,8 @@ const EXAMPLES = {
 
 const $ = (id) => document.getElementById(id);
 let lang = new URLSearchParams(location.search).get('lang');
-if (!T[lang]) { try { lang = localStorage.getItem('lang'); } catch { /* storage blocked */ } }
-if (!T[lang]) lang = { de: 'de', tr: 'tr' }[(navigator.language || 'de').slice(0, 2)] || 'en';
+if (!isLang(lang)) { try { lang = localStorage.getItem('lang'); } catch { /* storage blocked */ } }
+if (!isLang(lang)) lang = { de: 'de', tr: 'tr' }[(navigator.language || 'de').slice(0, 2)] || 'en';
 let last = null;
 
 function applyLang() {
@@ -80,10 +80,14 @@ function render(result) {
   }));
 }
 
+const showCut = (text) => { $('cut').hidden = text.length < 20000; };
+$('input').addEventListener('input', (e) => showCut(e.target.value));
+
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const text = $('input').value;
   const empty = !text.trim();
+  showCut(text);
   $('err').hidden = !empty;
   $('input').toggleAttribute('aria-invalid', empty);
   if (empty) { $('input').focus(); return; }

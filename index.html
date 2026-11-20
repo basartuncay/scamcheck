@@ -30,7 +30,8 @@
 
   <form id="form" class="check" novalidate>
     <label for="input" class="label" data-i18n="inputLabel">Anzeige oder Nachricht</label>
-    <textarea id="input" name="input" rows="9" spellcheck="false" autocomplete="off" data-i18n-ph="placeholder" aria-describedby="err" placeholder="z. B. „Ich bin gerade beruflich im Ausland, die Schlüssel schicke ich nach Eingang der Kaution per DHL …“"></textarea>
+    <textarea id="input" name="input" maxlength="20000" rows="9" spellcheck="false" autocomplete="off" data-i18n-ph="placeholder" aria-describedby="err" placeholder="z. B. „Ich bin gerade beruflich im Ausland, die Schlüssel schicke ich nach Eingang der Kaution per DHL …“"></textarea>
+    <p id="cut" class="note" hidden data-i18n="tooLong">Nur die ersten 20.000 Zeichen werden geprüft.</p>
     <p id="err" class="err" role="alert" hidden data-i18n="empty">Füge zuerst einen Text ein.</p>
     <div class="actions">
       <button type="submit" class="primary" data-i18n="check">Prüfen</button>

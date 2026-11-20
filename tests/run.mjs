@@ -54,3 +54,9 @@ const r = analyze('Alles gut. Bitte per Western Union zahlen.');
 assert.deepEqual(r.sentences.map((s) => s.ruleIds.length > 0), [false, true]);
 assert.equal(analyze('').level, 'none');
 console.log('ok');
+
+// 4. ?lang= / localStorage values must be real languages, not Object.prototype keys
+import { isLang } from '../i18n.js';
+for (const l of ['de', 'en', 'tr']) assert.ok(isLang(l), `${l} should be valid`);
+for (const l of ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf', 'fr', '', null, undefined]) assert.ok(!isLang(l), `${l} must be rejected`);
+assert.match(read('index.html'), /<textarea[^>]+maxlength="20000"/, 'textarea needs maxlength 20000');

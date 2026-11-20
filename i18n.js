@@ -9,6 +9,7 @@ export const T = {
     placeholder: 'z. B. „Ich bin gerade beruflich im Ausland, die Schlüssel schicke ich nach Eingang der Kaution per DHL …“',
     check: 'Prüfen', tryExample: 'Beispiel laden:', exRent: 'Wohnung', exMarket: 'Kleinanzeigen',
     empty: 'Füge zuerst einen Text ein.',
+    tooLong: 'Nur die ersten 20.000 Zeichen werden geprüft; der Rest wird abgeschnitten.',
     high: 'Viele typische Betrugszeichen', medium: 'Deutliche Warnzeichen', low: 'Einzelne Hinweise', none: 'Keine bekannten Muster gefunden',
     highNote: 'Schick kein Geld und keine Dokumente. Melde die Anzeige auf der Plattform.',
     mediumNote: 'Zahle nichts, bevor du die Wohnung oder Ware gesehen hast und die Person geprüft ist.',
@@ -41,6 +42,7 @@ export const T = {
     placeholder: 'e.g. “I am working abroad at the moment, I will send the keys by DHL once the deposit arrives …”',
     check: 'Check', tryExample: 'Load an example:', exRent: 'Flat', exMarket: 'Kleinanzeigen',
     empty: 'Paste a text first.',
+    tooLong: 'Only the first 20,000 characters are checked; the rest is cut off.',
     high: 'Many typical scam signs', medium: 'Clear warning signs', low: 'A few hints', none: 'No known patterns found',
     highNote: 'Do not send money or documents. Report the ad on the platform.',
     mediumNote: 'Pay nothing until you have seen the flat or item and checked who the person is.',
@@ -73,6 +75,7 @@ export const T = {
     placeholder: 'ör. „Ich bin gerade beruflich im Ausland, die Schlüssel schicke ich nach Eingang der Kaution per DHL …“',
     check: 'Kontrol et', tryExample: 'Örnek yükle:', exRent: 'Daire', exMarket: 'Kleinanzeigen',
     empty: 'Önce bir metin yapıştır.',
+    tooLong: 'Yalnızca ilk 20.000 karakter denetlenir; kalanı kesilir.',
     high: 'Çok sayıda tipik dolandırıcılık işareti', medium: 'Belirgin uyarı işaretleri', low: 'Birkaç ipucu', none: 'Bilinen bir kalıp bulunamadı',
     highNote: 'Para ya da belge gönderme. İlanı platformda bildir.',
     mediumNote: 'Daireyi ya da ürünü görmeden ve karşındaki kişiyi doğrulamadan hiçbir şey ödeme.',
@@ -97,3 +100,5 @@ export const T = {
     privacy: 'Sunucu yok, takip yok, çerez yok. Sayfa teknik olarak hiçbir bağlantı kuramaz (Content-Security-Policy).',
   },
 };
+
+export const isLang = (l) => Object.hasOwn(T, l);
