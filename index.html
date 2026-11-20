@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131a24" media="(prefers-color-scheme: dark)">
+<title>ScamCheck</title>
+<meta name="description" content="Wohnungsanzeige oder Kleinanzeigen-Nachricht einfügen und auf bekannte Betrugsmuster prüfen. Läuft nur in deinem Browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="brand" translate="no">ScamCheck</p>
+    <button type="button" id="lang" class="lang" aria-label="Switch to English">EN</button>
+  </header>
+
+  <h1 data-i18n="title">Bevor du Geld schickst: Nachricht prüfen</h1>
+  <p class="lede" data-i18n="lede">Füge eine Wohnungsanzeige oder eine Nachricht von WG-Gesucht, Kleinanzeigen oder ImmoScout ein. Die Prüfung läuft nur auf deinem Gerät, der Text wird nirgendwohin gesendet.</p>
+
+  <form id="form" class="check" novalidate>
+    <label for="input" class="label" data-i18n="inputLabel">Anzeige oder Nachricht</label>
+    <textarea id="input" name="input" rows="9" spellcheck="false" autocomplete="off" data-i18n-ph="placeholder" aria-describedby="err" placeholder="z. B. „Ich bin gerade beruflich im Ausland, die Schlüssel schicke ich nach Eingang der Kaution per DHL …“"></textarea>
+    <p id="err" class="err" role="alert" hidden data-i18n="empty">Füge zuerst einen Text ein.</p>
+    <div class="actions">
+      <button type="submit" class="primary" data-i18n="check">Prüfen</button>
+      <span class="examples">
+        <span data-i18n="tryExample">Beispiel laden:</span>
+        <button type="button" class="link" data-example="rent" data-i18n="exRent">Wohnung</button>
+        <button type="button" class="link" data-example="market" data-i18n="exMarket">Kleinanzeigen</button>
+      </span>
+    </div>
+  </form>
+
+  <section id="result" class="result" hidden aria-live="polite" tabindex="-1">
+    <p id="verdict" class="verdict"></p>
+    <p id="verdictNote" class="verdict-note"></p>
+    <div id="marked" class="marked" lang=""></div>
+    <ol id="findings" class="findings"></ol>
+  </section>
+
+  <section class="todo">
+    <h2 data-i18n="todoTitle">Was du jetzt tun kannst</h2>
+    <ul>
+      <li data-i18n="todo1">Zahle nichts, bevor du die Wohnung vor Ort gesehen und den Mietvertrag unterschrieben hast.</li>
+      <li data-i18n="todo2">Prüfe die Person: Anruf unter der angegebenen Nummer, Name und Adresse im Telefonbuch oder Impressum, Registrierdatum des Profils.</li>
+      <li data-i18n="todo3">Suche zwei, drei Sätze der Anzeige in einer Suchmaschine. Prüfe die Fotos mit einer Rückwärts-Bildersuche (z. B. Google Lens, TinEye). Taucht das Inserat woanders mit anderen Kontaktdaten auf, ist es fast sicher Betrug.</li>
+      <li data-i18n="todo4">Bleib im Chat der Plattform und melde verdächtige Anzeigen dort über „Melden“.</li>
+      <li data-i18n="todo5">Schon bezahlt? Sofort die Bank anrufen und die Überweisung stoppen lassen. Kartendaten eingegeben? Karte sperren (Sperr-Notruf 116 116).</li>
+      <li><span data-i18n="todo6">Anzeige bei der Polizei erstatten, online über die Onlinewache deines Bundeslands:</span> <a href="https://www.onlinewache.polizei.de/" rel="noopener noreferrer">onlinewache.polizei.de</a></li>
+    </ul>
+  </section>
+
+  <section class="checklist">
+    <h2 data-i18n="clTitle">Checkliste vor dem Bezahlen</h2>
+    <ul class="boxes">
+      <li><label><input type="checkbox"> <span data-i18n="cl1">Ich habe die Wohnung oder Ware selbst gesehen.</span></label></li>
+      <li><label><input type="checkbox"> <span data-i18n="cl2">Es gibt einen unterschriebenen Vertrag (bei Wohnungen).</span></label></li>
+      <li><label><input type="checkbox"> <span data-i18n="cl3">Die IBAN beginnt mit DE, und der Kontoinhaber passt zum Namen.</span></label></li>
+      <li><label><input type="checkbox"> <span data-i18n="cl4">Ich zahle per Überweisung nach Vertrag, „Sicher bezahlen“ in der App oder PayPal „Waren und Dienstleistungen“. Nie per Western Union, Gutschein, Krypto oder „Freunde &amp; Familie“.</span></label></li>
+      <li><label><input type="checkbox"> <span data-i18n="cl5">Ich habe keinen Link aus der Nachricht geöffnet, um zu zahlen oder Geld zu „empfangen“.</span></label></li>
+      <li><label><input type="checkbox"> <span data-i18n="cl6">Niemand drängt mich, heute noch zu zahlen.</span></label></li>
+    </ul>
+  </section>
+
+  <footer class="fine">
+    <p data-i18n="disclaimer">Das ist eine Heuristik aus Regeln, keine Rechtsberatung und keine Garantie. Betrüger ändern ihre Texte. Ein Ergebnis ohne Hinweise heißt nicht, dass ein Angebot sicher ist. Die Regeln stützen sich auf Hinweise von Verbraucherzentrale, Polizei, BSI, LKA Baden-Württemberg, WG-Gesucht und Kleinanzeigen.</p>
+    <p data-i18n="privacy">Kein Server, kein Tracking, keine Cookies. Die Seite darf technisch keine Verbindungen aufbauen (Content-Security-Policy).</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
