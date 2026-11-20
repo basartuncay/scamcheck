@@ -8,7 +8,7 @@ Paste a flat ad or a message from WG-Gesucht, Kleinanzeigen or ImmoScout and see
 
 ## Run
 
-Static files, no build step:
+Static files, no build step. `npm test` needs Node 20 or newer (no dependencies):
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1   # then open http://127.0.0.1:8000
@@ -41,3 +41,7 @@ npm test                                       # or: node tests/run.mjs
 ## Hosting
 
 Set `Content-Security-Policy: frame-ancestors 'none'` as an HTTP header on the host (it is ignored in a `<meta>` tag). GitHub Pages cannot set headers; Netlify and Cloudflare Pages can: the ready `_headers` file in the repo root does it (plus `X-Content-Type-Options` and `Referrer-Policy`).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
