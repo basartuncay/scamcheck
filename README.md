@@ -31,7 +31,7 @@ npm test                                       # or: node tests/run.mjs
 
 ## Test result (synthetic samples)
 
-`precision 0.95 | recall 0.90` on 37 messages (20 scam, 17 legit). The samples were written by the same person who wrote the rules, so this overstates real-world accuracy. Three “hard cases” were added after tuning and left untuned; two are missed and one is a false alarm on purpose, to keep the number honest.
+`precision 0.95 | recall 0.91` on 47 messages (23 scam, 24 legit); each sample also has an expected level band (`expect`), and the 34 tuned samples must all stay in band. The samples were written by the same person who wrote the rules, so this overstates real-world accuracy. 13 “hard cases” (3 from the first version, 10 from a code review) were added after tuning and are reported, not tuned: on them precision 0.75, recall 0.60 (two missed scams, one false alarm). Turkish text with no hits gets “language not supported” instead of “nothing found”.
 
 ## Not done on purpose
 

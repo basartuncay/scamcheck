@@ -37,7 +37,7 @@ Zitate unter 15 Wörtern. **Pass 1** (2026-11-20): Zitate über ein Abruf-Werkze
 | Ausländische IBAN, wo man keine erwartet | S2, S7 |
 | Preis deutlich unter Mietspiegel | S2, S5, S7 |
 | Ferienwohnungs-Ausstattung (Handtücher, Föhn) im Inserat | S1 |
-| Story: geerbt, Engländer/Amerikaner, ins Ausland gezogen | S6 |
+| Story: geerbt, ins Ausland gezogen (Nationalitäten bewusst nicht als Merkmal) | S6 |
 | Transportkosten-/Spedition-Falle (Verkäufer soll vorstrecken) | S3 |
 | Kopierte Fotos → Rückwärts-Bildersuche (Rat, nicht automatisch) | S1, S2 |
 

@@ -72,6 +72,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .result[data-level="medium"] .verdict { color: var(--medium); }
 .result[data-level="low"] .verdict { color: var(--low); }
 .result[data-level="none"] .verdict { color: var(--none); }
+.result[data-level="unsupported"] .verdict { color: var(--muted); }
 .verdict-note { margin: .4rem 0 1.25rem; padding-left: calc(.85rem + 6px); }
 
 .marked {

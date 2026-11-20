@@ -67,7 +67,7 @@ function render(result) {
   const list = $('findings');
   list.replaceChildren(...ordered.map((h) => {
     const li = el('li', h.rule.weight >= 3 ? 'strong' : null);
-    li.append(el('h3', null, h.rule[lang].label), el('p', null, h.rule[lang].why));
+    li.append(el('h3', null, h.rule[lang].label), el('p', null, h.note ? `${h.rule[lang].why} ${h.rule.notes[h.note][lang]}` : h.rule[lang].why));
     const src = el('p', 'src', t.sources + ': ');
     h.rule.sources.forEach((id, i) => {
       if (i) src.append(', ');
