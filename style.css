@@ -119,6 +119,13 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .todo, .checklist { border-top: 1px solid var(--rule); padding-top: var(--s6); margin-bottom: var(--s8); }
 .todo ul { padding-left: var(--s6); margin: 0; }
 .todo li { margin-bottom: var(--s3); }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: var(--s2); font-weight: 600; }
+summary::before { content: "+"; width: 1rem; color: var(--muted); }
+details[open] > summary::before { content: "−"; }
+summary::-webkit-details-marker { display: none; }
+.srcfold summary { font-size: .875rem; font-weight: 400; color: var(--muted); min-height: 40px; }
+.srcfold .src a { display: block; padding: var(--s1) 0; }
+.more[open] > summary { display: none; } /* once open the tips are just part of the list */
 .boxes { list-style: none; padding: 0; margin: 0; }
 .boxes li { margin-bottom: var(--s1); }
 .boxes label { display: flex; gap: var(--s3); align-items: flex-start; min-height: 44px; padding: var(--s2) 0; cursor: pointer; }

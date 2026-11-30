@@ -79,7 +79,9 @@ function render(result) {
     const li = el('li', h.rule.weight >= 3 ? 'strong' : null);
     li.id = 'f' + numberOf.get(h.rule.id);
     li.append(el('h3', null, h.rule[lang].label), el('p', null, h.note ? `${h.rule[lang].why} ${h.rule.notes[h.note][lang]}` : h.rule[lang].why));
-    const src = el('p', 'src', t.sources + ': ');
+    // Phones: the links fold behind one line, so the findings stay readable; wide screens show them inline.
+    const fold = !matchMedia('(min-width: 42rem)').matches;
+    const src = el(fold ? 'div' : 'p', 'src', fold ? null : t.sources + ': ');
     h.rule.sources.forEach((id, i) => {
       if (i) src.append(', ');
       if (!SOURCES[id].url) { src.append(SOURCES[id].title); return; } // a source without a public link is shown as text
@@ -87,10 +89,16 @@ function render(result) {
       a.href = SOURCES[id].url; a.rel = 'noopener noreferrer';
       src.append(a);
     });
-    li.append(src);
+    if (fold) {
+      const d = el('details', 'srcfold');
+      d.append(el('summary', null, `${t.sources} (${h.rule.sources.length})`), src);
+      li.append(d);
+    } else li.append(src);
     return li;
   }));
 }
+
+document.querySelectorAll('details.more').forEach((d) => { d.open = matchMedia('(min-width: 42rem)').matches; });
 
 const showCut = (text) => { $('cut').hidden = text.length < 20000; };
 $('input').addEventListener('input', (e) => showCut(e.target.value));
