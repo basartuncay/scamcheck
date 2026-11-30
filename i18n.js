@@ -33,6 +33,7 @@ export const T = {
     cl6: 'Niemand drängt mich, heute noch zu zahlen.',
     disclaimer: 'Das ist eine Heuristik aus Regeln, keine Rechtsberatung und keine Garantie. Betrüger ändern ihre Texte. Ein Ergebnis ohne Hinweise heißt nicht, dass ein Angebot sicher ist. Die Regeln stützen sich auf Hinweise von Verbraucherzentrale, Polizei, BSI, LKA Baden-Württemberg, WG-Gesucht und Kleinanzeigen.',
     privacy: 'Kein Server, kein Tracking, keine Cookies. Die Seite darf technisch keine Verbindungen aufbauen (Content-Security-Policy).',
+    feedback: 'Falscher Treffer oder etwas übersehen? Auf GitHub melden',
   },
   en: {
     title: 'Before you send money: check the message',
@@ -67,6 +68,7 @@ export const T = {
     cl6: 'Nobody is pushing me to pay today.',
     disclaimer: 'This is a rule-based heuristic, not legal advice and no guarantee. Scammers change their wording. A result without hints does not mean an offer is safe. The rules are based on guidance from the Verbraucherzentrale, German police, BSI, the Baden-Württemberg state crime office, WG-Gesucht and Kleinanzeigen.',
     privacy: 'No server, no tracking, no cookies. The page is technically blocked from making connections (Content Security Policy).',
+    feedback: 'Wrong result or something missed? Report it on GitHub',
   },
   tr: {
     title: 'Para göndermeden önce: mesajı kontrol et',
@@ -101,6 +103,7 @@ export const T = {
     cl6: 'Kimse beni bugün ödeme yapmaya zorlamıyor.',
     disclaimer: 'Bu, kurallara dayanan bir sezgisel kontroldür; hukuki danışmanlık ya da garanti değildir. Dolandırıcılar metinlerini değiştirir. Hiç ipucu çıkmaması teklifin güvenli olduğu anlamına gelmez. Kurallar Verbraucherzentrale (tüketici merkezi), polis, BSI (Federal Bilgi Güvenliği Dairesi), Baden-Württemberg Eyalet Kriminal Dairesi (LKA), WG-Gesucht ve Kleinanzeigen’in uyarılarına dayanır.',
     privacy: 'Sunucu yok, takip yok, çerez yok. Sayfa teknik olarak hiçbir bağlantı kuramaz (Content-Security-Policy).',
+    feedback: 'Yanlış sonuç mu, gözden kaçan bir şey mi? GitHub’da bildir',
   },
 };
 
