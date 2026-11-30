@@ -23,17 +23,17 @@ npm test                                       # or: node tests/run.mjs
 
 | File | What it is |
 |---|---|
-| `engine.js` | Pure rule engine: `analyze(text)` returns score, level, hits and flagged sentences. 17 rules, each with weight, DE/EN/TR text and source ids. |
+| `engine.js` | Pure rule engine: `analyze(text)` returns score, level, hits and flagged sentences. 18 rules, each with weight, DE/EN/TR text and source ids. |
 | `i18n.js` | UI strings in de/en/tr (tests check the keys match). Language switch is plain `?lang=de|en|tr` links. |
 | `app.js` | UI: language switch, highlighting the pasted text, findings list. Builds DOM with `textContent` only. |
 | `index.html`, `style.css` | Page, “what to do” section, checklist before paying, disclaimer. Light and dark mode. |
 | `tests/run.mjs` | Checks every rule has a valid source, no network APIs in shipped code, CSP present, and precision/recall on labelled samples. |
-| `tests/samples.mjs` | 47 synthetic, invented messages (no real people's data). |
+| `tests/samples.mjs` | 51 synthetic, invented messages (no real people's data). |
 | `docs/sources.md` | Sources with URL, date read and short quote; kill check of existing tools. |
 
 ## Test result (synthetic samples)
 
-`precision 0.95 | recall 0.91` on 47 messages (23 scam, 24 legit); each sample also has an expected level band (`expect`), and the 34 tuned samples must all stay in band. The samples were written by the same person who wrote the rules, so this overstates real-world accuracy. 13 “hard cases” (3 from the first version, 10 from a code review) were added after tuning and are reported, not tuned: on them precision 0.75, recall 0.60 (two missed scams, one false alarm). Turkish text with no hits gets “language not supported” instead of “nothing found”.
+`precision 0.96 | recall 0.92` on 51 messages (25 scam, 26 legit); each sample also has an expected level band (`expect`), and the 34 tuned samples must all stay in band. The samples were written by the same person who wrote the rules, so this overstates real-world accuracy. 13 “hard cases” (3 from the first version, 10 from a code review) were added after tuning and are reported, not tuned: on them precision 0.75, recall 0.60 (two missed scams, one false alarm). Turkish text with no hits gets “language not supported” instead of “nothing found”.
 
 ## Not done on purpose
 

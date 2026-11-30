@@ -5,6 +5,11 @@
 // hard: true = added after tuning and never tuned for; reported, not asserted (honest error estimate).
 
 export const SAMPLES = [
+  // ---------- added 2026-11-30 from a helpdesk list of real cases (S11); texts invented ----------
+  { scam: true, expect: 'medium', text: 'Bitte senden Sie die Kaution per Skrill, das ist am schnellsten. Den Vertrag bekommen Sie danach.' },
+  { scam: true, expect: 'medium', text: 'For the booking please write to rentalagency.example.only@gmail.com. My daughter is sick and in hospital, so I cannot show you the room.' },
+  { scam: false, expect: 'none', text: 'Bei Fragen erreichen Sie mich unter max.mustermann.example.only@gmail.com oder telefonisch. Besichtigung am Donnerstag um 17 Uhr vor Ort.' },
+  { scam: false, expect: 'low', text: 'Meine Tochter ist leider krank, können wir die Besichtigung auf Freitag verschieben? Den Mietvertrag bringe ich mit.' },
   // ---------- scam, rental (DE) ----------
   { scam: true, expect: 'high', text: 'Hallo, danke für Ihr Interesse an der Wohnung. Ich bin derzeit beruflich in London und kann Ihnen die Wohnung leider nicht zeigen. Wenn Sie die Kaution von 900 € vorab überweisen, schicke ich Ihnen den Schlüssel per DHL.' },
   { scam: true, expect: 'high', text: 'Die Wohnung habe ich von meiner Mutter geerbt. Ich lebe jetzt im Ausland. Die Übergabe läuft über Airbnb, dort ist Ihre Zahlung sicher. Bitte schicken Sie mir eine Kopie Ihres Personalausweises.' },

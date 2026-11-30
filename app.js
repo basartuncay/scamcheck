@@ -82,6 +82,7 @@ function render(result) {
     const src = el('p', 'src', t.sources + ': ');
     h.rule.sources.forEach((id, i) => {
       if (i) src.append(', ');
+      if (!SOURCES[id].url) { src.append(SOURCES[id].title); return; } // a source without a public link is shown as text
       const a = el('a', null, SOURCES[id].title);
       a.href = SOURCES[id].url; a.rel = 'noopener noreferrer';
       src.append(a);

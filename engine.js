@@ -9,6 +9,8 @@ export const SOURCES = {
   S6: { title: 'Polizei-Beratung: Scamming', url: 'https://www.polizei-beratung.de/themen-und-tipps/betrug/scamming/' },
   S7: { title: 'LKA Baden-Württemberg: Betrug bei der Wohnungssuche (via KIT International)', url: 'https://www.intl.kit.edu/download/INFOBLATT_Betrug%20bei%20der%20Wohnungssuche.pdf' },
   S8: { title: 'BSI: Onlinebetrug erkennen', url: 'https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Wie-geht-Internet/Onlinebetrug-erkennen/online-betrug-erkennen_node.html' },
+  // No public link known: the list was shared by its author on 2026-11-30 with permission to use it.
+  S11: { title: 'Helpdesk für internationale Studierende in Karlsruhe: Liste „Red flags“ aus echten Fällen (kein öffentlicher Link)' },
   S9: { title: 'Polizei-Beratung: Gewinnspiel-Betrug (Gutscheinkarten, Krypto)', url: 'https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/gewinnspiel-lotterie-betrug/' },
 };
 
@@ -157,11 +159,11 @@ export const RULES = [
     ],
   },
   {
-    id: 'money_transfer', weight: 3, sources: ['S1', 'S3', 'S4'],
-    de: { label: 'Western Union, MoneyGram, Paysafe, Bargeld per Post', why: 'Bargeldtransfer-Dienste und Bargeld im Umschlag sind nicht zurückholbar. Kleinanzeigen und WG-Gesucht raten ausdrücklich davon ab.' },
-    en: { label: 'Western Union, MoneyGram, Paysafe, cash by post', why: 'Cash transfer services and cash in an envelope cannot be recovered. Kleinanzeigen and WG-Gesucht explicitly warn against them.' },
-    tr: { label: 'Western Union, MoneyGram, Paysafe, postayla nakit', why: 'Nakit transfer servisleri ve zarf içinde nakit geri alınamaz. Kleinanzeigen ve WG-Gesucht bunlara karşı açıkça uyarıyor.' },
-    patterns: [re('(western[\\s-]?union|money[\\s-]?gram|ria money|paysafe\\p{L}*|bargeld (im|in einem) (brief)?umschlag|cash (in an|by) (envelope|post|mail))')],
+    id: 'money_transfer', weight: 3, sources: ['S1', 'S3', 'S4', 'S11'],
+    de: { label: 'Western Union, MoneyGram, Skrill, Paysafe, Bargeld per Post', why: 'Bargeldtransfer-Dienste, E-Geld-Konten wie Skrill und Bargeld im Umschlag sind kaum zurückholbar. Kleinanzeigen und WG-Gesucht raten ausdrücklich davon ab.' },
+    en: { label: 'Western Union, MoneyGram, Skrill, Paysafe, cash by post', why: 'Cash transfer services, e-money accounts such as Skrill and cash in an envelope can hardly be recovered. Kleinanzeigen and WG-Gesucht explicitly warn against them.' },
+    tr: { label: 'Western Union, MoneyGram, Skrill, Paysafe, postayla nakit', why: 'Nakit transfer servisleri, Skrill gibi e-para hesapları ve zarf içinde nakit neredeyse hiç geri alınamaz. Kleinanzeigen ve WG-Gesucht bunlara karşı açıkça uyarıyor.' },
+    patterns: [re('(western[\\s-]?union|money[\\s-]?gram|ria money|skrill|paysafe\\p{L}*|bargeld (im|in einem) (brief)?umschlag|cash (in an|by) (envelope|post|mail))')],
   },
   {
     id: 'giftcard_crypto', weight: 3, sources: ['S3', 'S8', 'S9'],
@@ -226,6 +228,14 @@ export const RULES = [
       re(`(kontaktieren sie mich|schreib(en sie)? mir|melde dich|contact me|email me|write (to )?me|add me)${G}{0,40}(\\s(unter|per|an|auf|at|on|via)\\s|@)`),
       re(`(e-?mail|mail)${G}{0,25}(adresse|address)${G}{0,30}(schicken|senden|geben|provide|send|give)`),
     ],
+  },
+  {
+    id: 'agency_freemail', weight: 1, sources: ['S11'],
+    de: { label: '„Agentur“ mit Gratis-E-Mail-Adresse', why: 'Die Adresse klingt nach Agentur oder Vermietungsfirma, liegt aber bei einem kostenlosen Anbieter. Ohne weitere überprüfbare Kontaktdaten (Website, Impressum, Telefon) ist das ein Warnzeichen.' },
+    en: { label: '“Agency” with a free email address', why: 'The address sounds like an agency or rental company but sits at a free mail provider. Without other verifiable contact details (website, legal notice, phone) that is a warning sign.' },
+    tr: { label: 'Ücretsiz e-posta adresli „ajans“', why: 'Adres bir ajans ya da kiralama şirketi gibi görünüyor ama ücretsiz bir e-posta sağlayıcısında. Doğrulanabilir başka iletişim bilgisi (web sitesi, Impressum, telefon) yoksa bu bir uyarı işaretidir.' },
+    // A private landlord with a Gmail address is normal; only an agency-like name at a free provider counts.
+    patterns: [re('[\\p{L}\\d._%+-]*(rental|rent|agency|agentur|immobilien|immo|makler|housing|apartments?|wohnung\\p{L}*|property|properties|estate|realty|hausverwaltung|vermietung|booking)[\\p{L}\\d._%+-]*@(gmail|googlemail|outlook|hotmail|live|yahoo|gmx|web|aol|icloud|proton|protonmail|mail)\\.[a-z.]{2,6}')],
   },
   {
     id: 'pressure', weight: 1, sources: ['S2', 'S4', 'S5', 'S8'],
@@ -295,13 +305,14 @@ export const RULES = [
     },
   },
   {
-    id: 'holiday_story', weight: 1, sources: ['S1', 'S6'],
-    de: { label: 'Typische Geschichte oder Ferien-Ausstattung', why: 'Geerbte Wohnung, Umzug ins Ausland, oder Ausstattung wie Handtücher und Föhn (typisch für kopierte Ferienwohnungen) kommen in Betrugsinseraten oft vor.' },
-    en: { label: 'Typical story or holiday-flat features', why: 'An inherited flat, a move abroad, or items like towels and a hairdryer (typical of copied holiday rentals) often appear in scam ads.' },
-    tr: { label: 'Tipik hikâye veya tatil evi donanımı', why: 'Miras kalan daire, yurt dışına taşınma ya da havlu, saç kurutma makinesi gibi eşyalar (kopyalanmış tatil evi ilanlarının işareti) dolandırıcı ilanlarda sık görülür.' },
+    id: 'holiday_story', weight: 1, sources: ['S1', 'S6', 'S11'],
+    de: { label: 'Typische Geschichte oder Ferien-Ausstattung', why: 'Geerbte Wohnung, Umzug ins Ausland, ein krankes Familienmitglied, oder Ausstattung wie Handtücher und Föhn (typisch für kopierte Ferienwohnungen) kommen in Betrugsinseraten oft vor.' },
+    en: { label: 'Typical story or holiday-flat features', why: 'An inherited flat, a move abroad, a sick relative, or items like towels and a hairdryer (typical of copied holiday rentals) often appear in scam ads.' },
+    tr: { label: 'Tipik hikâye veya tatil evi donanımı', why: 'Miras kalan daire, yurt dışına taşınma, hasta bir aile üyesi ya da havlu, saç kurutma makinesi gibi eşyalar (kopyalanmış tatil evi ilanlarının işareti) dolandırıcı ilanlarda sık görülür.' },
     patterns: [
       re('(geerbt|inherited|meine (verstorbene|tochter)|mein(en)? sohn|my (late|daughter|son)|missionar|missionary|ölplattform|oil rig)'),
       re('(handtücher|bettwäsche inklusive|föhn|haartrockner|towels|hair ?dryer)'),
+      re(`(tochter|sohn|mutter|vater|ehefrau|ehemann|daughter|son|mother|father|wife|husband)${G}{0,30}(krank|im krankenhaus|operiert|operation|\\b(sick|ill)\\b|in (the )?hospital|surgery)`),
     ],
   },
   {
