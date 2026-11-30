@@ -28,7 +28,7 @@ npm test                                       # or: node tests/run.mjs
 | `app.js` | UI: language switch, highlighting the pasted text, findings list. Builds DOM with `textContent` only. |
 | `index.html`, `style.css` | Page, “what to do” section, checklist before paying, disclaimer. Light and dark mode. |
 | `tests/run.mjs` | Checks every rule has a valid source, no network APIs in shipped code, CSP present, and precision/recall on labelled samples. |
-| `tests/samples.mjs` | 37 synthetic, invented messages (no real people's data). |
+| `tests/samples.mjs` | 47 synthetic, invented messages (no real people's data). |
 | `docs/sources.md` | Sources with URL, date read and short quote; kill check of existing tools. |
 
 ## Test result (synthetic samples)
@@ -39,6 +39,10 @@ npm test                                       # or: node tests/run.mjs
 
 - No photo upload or automatic reverse image search: the page advises doing it yourself (Google Lens, TinEye).
 - No scraping of platforms, no LLM, no per-city rent index (one flat €8/m² threshold).
+
+## Feedback
+
+Misses, false alarms and wrong sources: open an issue at https://github.com/basartuncay/scamcheck/issues (no account on this page, nothing is tracked). Please do not paste real messages or personal data; describe the wording instead.
 
 ## Hosting
 
