@@ -234,7 +234,7 @@ export const RULES = [
     en: { label: '“Agency” with a free email address', why: 'The address sounds like an agency or rental company but sits at a free mail provider. Without other verifiable contact details (website, legal notice, phone) that is a warning sign.' },
     tr: { label: 'Ücretsiz e-posta adresli „ajans“', why: 'Adres bir ajans ya da kiralama şirketi gibi görünüyor ama ücretsiz bir e-posta sağlayıcısında. Doğrulanabilir başka iletişim bilgisi (web sitesi, Impressum, telefon) yoksa bu bir uyarı işaretidir.' },
     // A private landlord with a Gmail address is normal; only an agency-like name at a free provider counts.
-    patterns: [re('[\\p{L}\\d._%+-]*(rental|rent|agency|agentur|immobilien|immo|makler|housing|apartments?|wohnung\\p{L}*|property|properties|estate|realty|hausverwaltung|vermietung|booking)[\\p{L}\\d._%+-]*@(gmail|googlemail|outlook|hotmail|live|yahoo|gmx|web|aol|icloud|proton|protonmail|mail)\\.[a-z.]{2,6}')],
+    patterns: [re('(?<![\\p{L}\\d._%+-])[\\p{L}\\d._%+-]{0,64}(rental|rent|agency|agentur|immobilien|immo|makler|housing|apartments?|wohnung\\p{L}*|property|properties|estate|realty|hausverwaltung|vermietung|booking)[\\p{L}\\d._%+-]{0,64}@(gmail|googlemail|outlook|hotmail|live|yahoo|gmx|web|aol|icloud|proton|protonmail|mail)\\.[a-z.]{2,6}')],
   },
   {
     id: 'pressure', weight: 1, sources: ['S2', 'S4', 'S5', 'S8'],

@@ -1,2 +1,8 @@
 .DS_Store
 node_modules/
+.wrangler/
+.env*
+/CLAUDE.md
+/LAUNCH.md
+docs/launch-kit.md
+docs/design-audit-*.md

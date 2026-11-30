@@ -1,12 +1,15 @@
 # ScamCheck
 
+[![ci](https://github.com/basartuncay/scamcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/basartuncay/scamcheck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Paste a flat ad or a message from WG-Gesucht, Kleinanzeigen or ImmoScout and see which known scam patterns it contains: money before the viewing, landlord “abroad”, keys by DHL, PayPal “Friends & Family”, fake “Sicher bezahlen” links, and more. German first, then English and Turkish (the UI is translated; detection works on German and English texts). Built for students and people new to Germany.
 
 **Live:** https://flatscamcheck.de
 
 - **No backend, no tracking, no cookies.** The page loads nothing from and sends nothing to other servers; the Content-Security-Policy blocks fetch/XHR/beacons.
 - **Every hint has a source.** Each rule cites official guidance (Verbraucherzentrale, polizei-beratung.de, BSI, LKA Baden-Württemberg, WG-Gesucht, Kleinanzeigen). See [docs/sources.md](docs/sources.md).
-- **Honest about limits.** These are keyword and pattern rules. Scammers change their wording; a clean result does not mean an offer is safe.
+- **Honest about limits.** These are keyword and pattern rules. Scammers change their wording; a clean result does not mean an offer is safe. Not legal advice, and not affiliated with any platform named here.
 
 ## Run
 

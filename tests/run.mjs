@@ -102,4 +102,11 @@ assert.equal(analyze('Merhaba, şu an yurt dışındayım, ödemeyi Western Unio
 for (const l of ['de', 'en', 'tr']) assert.ok(isLang(l), `${l} should be valid`);
 for (const l of ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf', 'fr', '', null, undefined]) assert.ok(!isLang(l), `${l} must be rejected`);
 assert.match(page, /<textarea[^>]+maxlength="20000"/, 'textarea needs maxlength 20000');
+// 10. a long unbroken token must not freeze the agency_freemail rule (ReDoS)
+for (const input of ['rent'.repeat(5000), 'a'.repeat(20000)]) {
+  const t0 = performance.now();
+  analyze(input);
+  const ms = performance.now() - t0;
+  assert.ok(ms < 300, `analyze took ${Math.round(ms)} ms on a ${input.length}-char token`);
+}
 console.log('ok');
