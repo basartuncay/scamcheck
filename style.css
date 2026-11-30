@@ -70,6 +70,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s6); margin-top: var(--s4); }
 .primary { font: inherit; font-weight: 600; color: var(--sheet); background: var(--ink); border: 0; border-radius: 8px; padding: 0 var(--s8); min-height: 48px; cursor: pointer; }
 .primary:active { transform: translateY(1px); }
+@media (max-width: 30rem) { .primary { width: 100%; } }
 .examples { color: var(--muted); font-size: .875rem; display: inline-flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; }
 .link { font: inherit; color: var(--ink); background: none; border: 0; padding: var(--s2) 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
@@ -93,10 +94,15 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .ref { font: 700 .75rem/1 var(--sans); color: var(--muted); margin: 0 .1em 0 .05em; }
+.ref a { text-decoration: none; padding: .4em 0; }
+.ref a:hover { text-decoration: underline; }
 
 .findings { list-style: none; counter-reset: f; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
 .findings:empty { display: none; }
 .findings li { counter-increment: f; display: grid; gap: var(--s2) var(--s6); padding: var(--s4) 0; border-top: 1px solid var(--rule); }
+/* arriving from a number in the text: the finding is marked with the highlighter colour */
+.findings li { scroll-margin-top: var(--s4); }
+.findings li:target { background: var(--sheet); box-shadow: inset 4px 0 0 var(--marker); padding-left: var(--s4); padding-right: var(--s4); }
 .findings h3 { font-size: 1rem; line-height: 1.4; margin: 0; }
 .findings h3::before { content: counter(f) ". "; color: var(--muted); }
 .findings li.strong h3 { color: var(--high); }

@@ -45,7 +45,17 @@ function markedText(result, numberOf) {
     const a = pts[i], b = pts[i + 1];
     const inside = hits.some((h) => h.matches.some((m) => m.start <= a && m.end >= b));
     frag.append(inside ? el('mark', null, text.slice(a, b)) : document.createTextNode(text.slice(a, b)));
-    if (ends.has(b)) frag.append(el('sup', 'ref', [...ends.get(b)].sort((x, y) => x - y).join(',')));
+    if (ends.has(b)) {
+      // each number jumps to its finding below
+      const sup = el('sup', 'ref');
+      [...ends.get(b)].sort((x, y) => x - y).forEach((n, i) => {
+        if (i) sup.append(',');
+        const link = el('a', null, String(n));
+        link.href = '#f' + n;
+        sup.append(link);
+      });
+      frag.append(sup);
+    }
   }
   return frag;
 }
@@ -67,6 +77,7 @@ function render(result) {
   const list = $('findings');
   list.replaceChildren(...ordered.map((h) => {
     const li = el('li', h.rule.weight >= 3 ? 'strong' : null);
+    li.id = 'f' + numberOf.get(h.rule.id);
     li.append(el('h3', null, h.rule[lang].label), el('p', null, h.note ? `${h.rule[lang].why} ${h.rule.notes[h.note][lang]}` : h.rule[lang].why));
     const src = el('p', 'src', t.sources + ': ');
     h.rule.sources.forEach((id, i) => {
