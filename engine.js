@@ -9,8 +9,7 @@ export const SOURCES = {
   S6: { title: 'Polizei-Beratung: Scamming', url: 'https://www.polizei-beratung.de/themen-und-tipps/betrug/scamming/' },
   S7: { title: 'LKA Baden-Württemberg: Betrug bei der Wohnungssuche (via KIT International)', url: 'https://www.intl.kit.edu/download/INFOBLATT_Betrug%20bei%20der%20Wohnungssuche.pdf' },
   S8: { title: 'BSI: Onlinebetrug erkennen', url: 'https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Wie-geht-Internet/Onlinebetrug-erkennen/online-betrug-erkennen_node.html' },
-  // No public link known: the list was shared by its author on 2026-11-30 with permission to use it.
-  S11: { title: 'Helpdesk für internationale Studierende in Karlsruhe: Liste „Red flags“ aus echten Fällen (kein öffentlicher Link)' },
+  S11: { title: 'KIT, Fakultät BGU: International Student Helpdesk, „Beware of scams“', url: 'https://www.bgu.kit.edu/english/helpdesk.php#Anker6' },
   S9: { title: 'Polizei-Beratung: Gewinnspiel-Betrug (Gutscheinkarten, Krypto)', url: 'https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/gewinnspiel-lotterie-betrug/' },
 };
 

@@ -16,7 +16,7 @@ Zitate unter 15 Wörtern. **Pass 1** (2026-11-20): Zitate über ein Abruf-Werkze
 | S8 | BSI für Bürger: Onlinebetrug erkennen | https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Wie-geht-Internet/Onlinebetrug-erkennen/online-betrug-erkennen_node.html | kein Datum | „Ungewöhnliche Zahlungsmethoden, wie bspw. Guthabenkauf, sollten Sie nie wählen.“ | wörtlich gefunden (HTML) |
 | S9 | polizei-beratung.de: Gewinnspiel- und Lotterie-Betrug (Gutscheinkarten / Krypto als Zahlungsweg) | https://www.polizei-beratung.de/themen-und-tipps/sicher-handeln/onlinebetrug-maschen/gewinnspiel-lotterie-betrug/ | kein Datum | „Betrüger verlangen die Zahlung oft per Gutscheinkarten oder in Kryptowährungen.“ | wörtlich gefunden (HTML; Quelle ersetzt: vorher Suchauszug) |
 | S10 | Onlinewachen der Länderpolizeien (Portal, Hrsg. Innenministerium Saarland) | https://www.onlinewache.polizei.de/ | — | Portal leitet zur Onlinewache des eigenen Bundeslands | kein Zitat, nur Link (nicht geprüft) |
-| S11 | Helpdesk für internationale Studierende in Karlsruhe: Liste „Beware of scams: Red flags to watch out for“ | kein öffentlicher Link bekannt | vom Autor am 2026-11-30 per Chat geteilt, Nutzung erlaubt | „Several of these warning signs are based on actual cases“ | nicht gegen eine Seite prüfbar; Text liegt nur als Chatnachricht vor |
+| S11 | KIT, Fakultät für Bauingenieur-, Geo- und Umweltwissenschaften (BGU): International Student Helpdesk, Abschnitt „Accommodation“, Liste „Beware of scams: Red flags to watch out for“ | https://www.bgu.kit.edu/english/helpdesk.php#Anker6 (Kurzlink https://s.kit.edu/bgu-helpdesk) | kein Datum; gelesen 2026-11-30 | „Never send money via PayPal Friends & Family, Skrill, cryptocurrency, MoneyGram“ | wörtlich gefunden (gerenderter Seitentext im Browser, 2026-11-30); auch „generic addresses“ und „My daughter is sick“ stehen dort. Vom Betreiber erlaubt und Link von ihm genannt. |
 
 ## Muster → Quellen
 
@@ -28,7 +28,7 @@ Zitate unter 15 Wörtern. **Pass 1** (2026-11-20): Zitate über ein Abruf-Werkze
 | Airbnb / Booking als „Treuhand“ für Langzeitmiete oder Schlüsselübergabe | S2 |
 | Gebühr für Besichtigung oder Besichtigungsliste | S2, S5, S7 |
 | Ausweiskopie, SCHUFA, Geburtsdatum früh verlangt | S1, S2, S7 |
-| Western Union, MoneyGram, Paysafe, Bargeld im Umschlag; Skrill nur laut S11 | S1, S3, S4, S11 |
+| Western Union, MoneyGram, Paysafe, Bargeld im Umschlag; Skrill laut S11 | S1, S3, S4, S11 |
 | Gutscheinkarten, Guthabenkauf, Krypto | S3, S8, S9 |
 | PayPal „Freunde & Familie“ | S3, S4 |
 | Gefälschter „Sicher bezahlen“-Link, QR-Code, Kartendaten / TAN eingeben | S3, S4, S8 |
@@ -38,7 +38,7 @@ Zitate unter 15 Wörtern. **Pass 1** (2026-11-20): Zitate über ein Abruf-Werkze
 | Ausländische IBAN, wo man keine erwartet | S2, S7 |
 | Preis deutlich unter Mietspiegel | S2, S5, S7 |
 | Ferienwohnungs-Ausstattung (Handtücher, Föhn) im Inserat | S1 |
-| Story: geerbt, ins Ausland gezogen (Nationalitäten bewusst nicht als Merkmal); krankes Familienmitglied nur laut S11 | S6, S11 |
+| Story: geerbt, ins Ausland gezogen (Nationalitäten bewusst nicht als Merkmal); krankes Familienmitglied laut S11 | S6, S11 |
 | Agentur-artige Adresse bei einem Gratis-Mailanbieter, ohne weitere überprüfbare Kontaktdaten | S11 |
 | Adresse in Karten-App prüfen, Live-Videobesichtigung, Mietvertrag vergleichen (Rat, nicht automatisch) | S11 |
 | Transportkosten-/Spedition-Falle (Verkäufer soll vorstrecken) | S3 |
