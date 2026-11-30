@@ -114,6 +114,8 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .findings h3 { grid-row: span 2; }
 }
 
+/* Before the first check the page is only the input; the advice lists appear with a result. */
+.result[hidden] ~ .todo, .result[hidden] ~ .checklist { display: none; }
 .todo, .checklist { border-top: 1px solid var(--rule); padding-top: var(--s6); margin-bottom: var(--s8); }
 .todo ul { padding-left: var(--s6); margin: 0; }
 .todo li { margin-bottom: var(--s3); }
