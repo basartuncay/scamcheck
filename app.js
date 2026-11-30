@@ -1,5 +1,5 @@
-import { analyze, SOURCES } from './engine.js';
-import { T, isLang } from './i18n.js';
+import { analyze, SOURCES } from './engine.js?v=3';
+import { T, isLang } from './i18n.js?v=3';
 
 const EXAMPLES = {
   rent: 'Hallo, danke für Ihr Interesse. Die Wohnung (55 m², 380 € warm) habe ich geerbt, ich arbeite derzeit in London und kann sie Ihnen leider nicht zeigen. Wenn Sie die Kaution vorab überweisen, schicke ich Ihnen den Schlüssel per DHL. Bitte schicken Sie mir auch eine Kopie Ihres Personalausweises. Schreiben Sie mir am besten auf WhatsApp.',
@@ -15,7 +15,7 @@ let last = null;
 function applyLang() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const s = t[el.dataset.i18n]; if (s != null) el.textContent = s; }); // a missing key keeps the German text in the HTML, never an empty element
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t[el.dataset.i18nPh]; });
   document.querySelector('meta[name=description]').content = t.metaDesc;
   document.querySelectorAll('[data-lang]').forEach((a) => (a.dataset.lang === lang ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
