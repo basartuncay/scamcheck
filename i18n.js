@@ -79,7 +79,7 @@ export const T = {
   tr: {
     title: 'Para göndermeden önce: mesajı kontrol et',
     lede: 'WG-Gesucht, Kleinanzeigen veya ImmoScout’tan bir daire ilanını ya da sana gelen bir mesajı buraya yapıştır. Kontrol yalnızca senin cihazında çalışır, metin hiçbir yere gönderilmez.',
-    detectNote: 'Not: Kontrol Almanca ve İngilizce metinler için çalışır. Türkçe yazılmış mesajlarda dolandırıcılık kalıplarını bulamaz; yine de aşağıdaki kontrol listesine bak.',
+    detectNote: 'Not: Kontrol Almanca ve İngilizce metinler için çalışır. Türkçe yazılmış mesajlarda dolandırıcılık kalıplarını bulamaz; yine de kontrol et: sonuçla birlikte çıkan kontrol listesi her dilde işe yarar.',
     metaDesc: 'Daire ilanını veya Kleinanzeigen mesajını yapıştır, bilinen dolandırıcılık kalıpları için kontrol et. Yalnızca tarayıcında çalışır.',
     inputLabel: 'İlan veya mesaj',
     placeholder: 'ör. „Ich bin gerade beruflich im Ausland, die Schlüssel schicke ich nach Eingang der Kaution per DHL …“',
